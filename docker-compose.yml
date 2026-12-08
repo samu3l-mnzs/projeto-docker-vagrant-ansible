@@ -1,0 +1,50 @@
+networks:
+  wordpress:
+    driver: bridge
+
+volumes:
+  app:
+  my:
+
+services:
+  database:
+    image: mysql:8.0.30
+    container_name: database
+    command: --innodb-buffer-pool-size=64M --performance-schema=OFF
+    networks:
+      - wordpress
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DATABASE_ROOT_PWD}
+      MYSQL_USER: ${DATABASE_USER_NAME}
+      MYSQL_PASSWORD: ${DATABASE_USER_PWD}
+      MYSQL_DATABASE: ${DATABASE_DB_NAME}
+    volumes:
+      - my:/var/lib/mysql
+    restart: unless-stopped
+
+  webserver:
+    image: wordpress
+    container_name: webserver
+    networks:
+      - wordpress
+    environment:
+      WORDPRESS_DB_HOST: database
+      WORDPRESS_DB_USER: ${DATABASE_USER_NAME}
+      WORDPRESS_DB_PASSWORD: ${DATABASE_USER_PWD}
+      WORDPRESS_DB_NAME: ${DATABASE_DB_NAME}
+    depends_on:
+      - database
+    volumes:
+      - app:/var/www/html
+    restart: unless-stopped
+
+  webproxy:
+    image: samuelmenezes/webproxy:latest
+    container_name: webproxy
+    networks:
+      - wordpress
+    ports:
+      - "8080:8080"
+    depends_on:
+      - webserver
+    restart: unless-stopped
