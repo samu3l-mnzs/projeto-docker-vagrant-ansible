@@ -90,7 +90,7 @@
 
           services:
             database:
-              image: mysql:8.0.30
+              image: mysql:9.7.4
               container_name: database
               command: --innodb-buffer-pool-size=64M --performance-schema=OFF
               networks:

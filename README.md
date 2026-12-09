@@ -34,7 +34,7 @@ O projeto automatiza o provisionamento completo de uma máquina virtual Linux e 
 |   |   |                                       |    [Volume: app]|   |   |
 |   |   |                                       v                 |   |   |
 |   |   |                                 [ database ]            |   |   |
-|   |   |                                  MySQL 8.0.30           |   |   |
+|   |   |                                  MySQL 9.7.4            |   |   |
 |   |   |                                       |                 |   |   |
 |   |   |                                  [Volume: my]           |   |   |
 |   |   +---------------------------------------------------------+   |   |
