@@ -26,7 +26,6 @@ Com um único comando (`vagrant up`), a VM é criada, configurada e a aplicaçã
 - [Como executar](#-como-executar)
 - [Como verificar](#-como-verificar)
 - [Detalhes de cada arquivo](#-detalhes-de-cada-arquivo)
-- [Requisitos atendidos](#-requisitos-atendidos)
 - [Comandos úteis](#-comandos-úteis)
 - [Solução de problemas](#-solução-de-problemas)
 
@@ -106,11 +105,9 @@ projeto-docker-vagrant-ansible/
 ├── playbook_ansible.yml   # 2️⃣ Configura a VM e sobe a aplicação
 ├── Dockerfile             # 🐳 Imagem personalizada do Nginx (webproxy)
 ├── docker-compose.yml     # 3️⃣ Containers, rede e volumes
-├── verifica-proj2.sh      # ✅ Script de verificação fornecido pelo professor
+├── verifica-proj2.sh      # ✅ Script de verificação da instalação
 └── README.md
 ```
-
-> Os **quatro entregáveis** do projeto são: `Vagrantfile`, `playbook_ansible.yml`, `Dockerfile` e `docker-compose.yml`.
 
 ---
 
@@ -148,7 +145,7 @@ A tela de **instalação do WordPress** (seleção de idioma) deve aparecer. ✅
 
 ## ✅ Como verificar
 
-### Script do professor
+### Script de verificação
 
 ```bash
 ./verifica-proj2.sh
@@ -212,7 +209,7 @@ Tarefas executadas, em ordem:
 
 Imagem publicada no Docker Hub: **[`samuelmenezes/webproxy`](https://hub.docker.com/r/samuelmenezes/webproxy)**
 
-| Requisito | Como foi feito |
+| Característica | Como foi feito |
 | :--- | :--- |
 | Base na imagem oficial | `FROM nginx:latest` |
 | Load balance de **camada 4** | Bloco `stream` no `nginx.conf`: escuta na `8080` e encaminha para `webserver:80` |
@@ -255,27 +252,6 @@ Detalhes:
 - `depends_on` define a ordem de inicialização: `database` → `webserver` → `webproxy`.
 - `restart: unless-stopped` religa os containers automaticamente se a VM reiniciar.
 - O MySQL usa `--innodb-buffer-pool-size=64M` e `--performance-schema=OFF` para caber nos **1024 MB** de RAM da VM.
-
----
-
-## 📌 Requisitos atendidos
-
-| Requisito da especificação | Status |
-| :--- | :---: |
-| VM criada com Vagrant (VirtualBox, `debian/bookworm64`) | ✅ |
-| Geração de chaves SSH desativada | ✅ |
-| IP `192.168.56.1XY` → `192.168.56.122` | ✅ |
-| Hostname `nome1.nome2` → `samuel.vinicius` | ✅ |
-| 1024 MB de RAM e verificação de Guest Additions desabilitada | ✅ |
-| Ansible instala Docker e Docker Compose v5 | ✅ |
-| Ansible insere o `docker-compose.yml` e executa o Compose | ✅ |
-| Imagem personalizada do Nginx pública no Docker Hub | ✅ |
-| Nginx com load balance de camada 4 (`8080` → `webserver:80`) | ✅ |
-| `ping` e `curl` pré-instalados na imagem | ✅ |
-| 3 containers: `webproxy`, `webserver`, `database` | ✅ |
-| Volumes persistentes `app` (webserver) e `my` (database) | ✅ |
-| Todos os containers na rede `wordpress` | ✅ |
-| Apenas o `webproxy` exposto, na porta `8080` | ✅ |
 
 ---
 
