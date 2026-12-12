@@ -1,10 +1,13 @@
 networks:
   wordpress:
+    name: wordpress
     driver: bridge
 
 volumes:
   app:
+    name: app
   my:
+    name: my
 
 services:
   database:
